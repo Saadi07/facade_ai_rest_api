@@ -1,0 +1,1015 @@
+{
+	"info": {
+		"_postman_id": "a5092563-5fc8-41e3-ada9-e766675daf77",
+		"name": "FacadeAI",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31844568",
+		"_collection_link": "https://bold-star-152897.postman.co/workspace/InsightHub-Workspace~f36d64d1-b418-47ad-8996-054a6c716c44/collection/31844568-a5092563-5fc8-41e3-ada9-e766675daf77?action=share&source=collection_link&creator=31844568"
+	},
+	"item": [
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Change Password",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"oldPassword\":\"nopass\",  \"newPassword\": \"testpass\", \"confirmPassword\": \"testpass\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/auth/change-password",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"auth",
+								"change-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reset Password",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{verificationToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"password\": \"nopass1\",\n    \"confirmPassword\": \"nopass1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/auth/reset-password",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"auth",
+								"reset-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Forget Password",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{verificationToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"saadiawan09@gmail.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/auth/forget-password",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"auth",
+								"forget-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"saadiawan09@gmail.com\",\n    \"password\": \"testpass\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/auth/login",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register Admin",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"firstName\": \"Saad\",\n    \"lastName\": \"Awan\",\n    \"password\": \"nopass\",\n    \"email\": \"saadiawan00@gmail.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/auth/register",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "phone",
+									"value": "03009621731",
+									"type": "text"
+								},
+								{
+									"key": "profileImage",
+									"type": "file",
+									"src": "/home/saadi09/Pictures/notepad1.png"
+								},
+								{
+									"key": "dob",
+									"value": "1991-12-22T00:00:00.000Z",
+									"type": "text"
+								},
+								{
+									"key": "firstName",
+									"value": "Saadi",
+									"type": "text"
+								},
+								{
+									"key": "lastName",
+									"value": "Awan",
+									"type": "text"
+								},
+								{
+									"key": "companyName",
+									"value": "abc",
+									"type": "text"
+								},
+								{
+									"key": "location",
+									"value": "abc",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/auth/update-profile",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"auth",
+								"update-profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Client",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"firstName\": \"Saad\",\n    \"lastName\": \"Awan\",\n    \"password\": \"nopass\",\n    \"email\": \"saadiawan06@gmail.com\",\n    \"phone\": \"03009621731\",\n    \"company\": \"xyz\",\n    \"location\": \"xyz\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/auth/create-client",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"auth",
+								"create-client"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Building",
+			"item": [
+				{
+					"name": "create-building",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhhbW1hZDEyM0BleGFtcGxlLmNvbSIsInVzZXJuYW1lIjoiaGFtbWFkYXl1YiIsInVzZXJfaWQiOiI2NTdkZTNmZWZjZTA5Yjk3ZjdlZDM1YzciLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDM1Mjk1NDJ9.TPTu5O5Sdx5TKtWr6ovHSjCu10vHj5s3PVOFu7QnC4U",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "New Building11237",
+									"type": "text"
+								},
+								{
+									"key": "clientId",
+									"value": "665230f7f5de65d7174bc516",
+									"type": "text"
+								},
+								{
+									"key": "devices",
+									"value": "[]",
+									"type": "text"
+								},
+								{
+									"key": "location",
+									"value": "[\"Location 1\", \"Location 2\"]",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/home/saadi09/Downloads/Wallpaper-Jinx-League-Of-Legends-Arcane-Vi-15.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/buildings",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"buildings"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Buildings",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhhbW1hZDEyM0BleGFtcGxlLmNvbSIsInVzZXJuYW1lIjoiaGFtbWFkYXl1YiIsInVzZXJfaWQiOiI2NTVhNDY1ZjlmMWU3OTQxZDg0NDA2OGMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDU4NTM1Mjd9.5SQjErMpqzuYkXx_7w2EgZTTuEwXnXuelaKsljVcJlk",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/buildings/665230f7f5de65d7174bc516",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"buildings",
+								"665230f7f5de65d7174bc516"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete-building",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhhbW1hZDEyM0BleGFtcGxlLmNvbSIsInVzZXJuYW1lIjoiaGFtbWFkYXl1YiIsInVzZXJfaWQiOiI2NTdkZTNmZWZjZTA5Yjk3ZjdlZDM1YzciLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDM1Mjk1NDJ9.TPTu5O5Sdx5TKtWr6ovHSjCu10vHj5s3PVOFu7QnC4U",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/buildings/6652547948b591513848e188",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"buildings",
+								"6652547948b591513848e188"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update-building",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhhbW1hZDEyM0BleGFtcGxlLmNvbSIsInVzZXJuYW1lIjoiaGFtbWFkYXl1YiIsInVzZXJfaWQiOiI2NTdkZTNmZWZjZTA5Yjk3ZjdlZDM1YzciLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDM5NDExNDh9.Y4vemPFzvk_yaOWumHM3L940ulNevQjacqqJV7LIex8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/home/saadi09/Pictures/notepad4.png"
+								},
+								{
+									"key": "name",
+									"value": "New Name1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/buildings/665259f9a15078aa048d0149",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"buildings",
+								"665259f9a15078aa048d0149"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": null,
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Device",
+			"item": [
+				{
+					"name": "update-devices",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhhbW1hZDEyM0BleGFtcGxlLmNvbSIsInVzZXJfaWQiOiI2NTVhNDY1ZjlmMWU3OTQxZDg0NDA2OGMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDIxMTczMzJ9.LFMqIrvCUfvWq69gt6D4IAFtDn2hMgjP7YnHlKUTP_I",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "new Name123",
+									"type": "text"
+								},
+								{
+									"key": "macAddress",
+									"value": "1234567345623",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/home/saadi09/Pictures/Screenshot from 2021-06-25 21-15-11.png"
+								},
+								{
+									"key": "buildingId",
+									"value": "65834ab3ec462f478cf10254",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/devices/665317ccd6535fa6082f0c8e",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"devices",
+								"665317ccd6535fa6082f0c8e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create-devices",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhhbW1hZDEyM0BleGFtcGxlLmNvbSIsInVzZXJfaWQiOiI2NTVhNDY1ZjlmMWU3OTQxZDg0NDA2OGMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDIxMTczMzJ9.LFMqIrvCUfvWq69gt6D4IAFtDn2hMgjP7YnHlKUTP_I",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Test123453",
+									"type": "text"
+								},
+								{
+									"key": "macAddress",
+									"value": "123457553",
+									"type": "text"
+								},
+								{
+									"key": "buildingId",
+									"value": "6596deb2ac2de30db53bc853",
+									"type": "text"
+								},
+								{
+									"key": "status",
+									"value": "Inactive",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/home/saadi09/Downloads/WhatsApp Image 2023-11-28 at 10.24.50 PM.jpeg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/devices",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"devices"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get-devices",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhhbW1hZDEyM0BleGFtcGxlLmNvbSIsInVzZXJfaWQiOiI2NTVhNDY1ZjlmMWU3OTQxZDg0NDA2OGMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDA1NjY3Mjd9.7fy4BXfn-udkOfytsmYd_X3szAt1LxEFNnbqYuMqJbM",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/devices/65834ab3ec462f478cf10254",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"devices",
+								"65834ab3ec462f478cf10254"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete-devices",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhhbW1hZDEyM0BleGFtcGxlLmNvbSIsInVzZXJfaWQiOiI2NTVhNDY1ZjlmMWU3OTQxZDg0NDA2OGMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDIxMTczMzJ9.LFMqIrvCUfvWq69gt6D4IAFtDn2hMgjP7YnHlKUTP_I",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/devices/665317ccd6535fa6082f0c8e",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"devices",
+								"665317ccd6535fa6082f0c8e"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Image",
+			"item": [
+				{
+					"name": "create_image",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhhbW1hZDEyM0BleGFtcGxlLmNvbSIsInVzZXJfaWQiOiI2NTVhNDY1ZjlmMWU3OTQxZDg0NDA2OGMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDE4MDcyNDZ9.rfQkRvBaIPrviXCuO5O-gSYR9R3-OAL-Mryrd0UDnG0",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"rawImageUrl\": \"https: //facadeai.blob.core.windows.net/detection-images/412e1687-5b1d-488a-953d-71a93e34a517_RAW.jpg\",\n    \"predictedImageUrl\": \"https://facadeai.blob.core.windows.net/detection-images/412e1687-5b1d-488a-953d-71a93e34a517_PRED.jpg\",\n    \"predictions\": [],\n    \"sensorData\": {\n        \"altitude\": 2.05,\n        \"timestamp\": \"2024-01-21 18:25:45\",\n        \"coordinates\": 11.23\n    },\n    \"macAddress\": \"ab-cd-ef-gh-ij-kk\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/images/create_image",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"images",
+								"create_image"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "retrieve-image",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhhbW1hZDEyM0BleGFtcGxlLmNvbSIsInVzZXJuYW1lIjoiaGFtbWFkYXl1YiIsInVzZXJfaWQiOiI2NTVhNDY1ZjlmMWU3OTQxZDg0NDA2OGMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDcxNTYwMjB9.UCro2Y7DnrKQMYEnve6TZy0V6pMG5aqXKe49GFMj8KY",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/images/get_images/fa-ca-de-75-e0-ea",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"images",
+								"get_images",
+								"fa-ca-de-75-e0-ea"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update-status",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhhbW1hZDEyM0BleGFtcGxlLmNvbSIsInVzZXJuYW1lIjoiaGFtbWFkYXl1YiIsInVzZXJfaWQiOiI2NTVhNDY1ZjlmMWU3OTQxZDg0NDA2OGMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDkwNDI4MzB9.j8QACfelDqFvXYta6ddMhJxKD1ntOwd8-8RFM94YMNY",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"imageId\": \"66532b849733169ad2a32e0d\",\r\n    \"deviceId\": \"65bbb4471bb490235f21a549\",\r\n    \"newStatus\": \"A\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/images/update_image_status",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"images",
+								"update_image_status"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "retrieve-images-by-dateRange",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhhbW1hZDEyM0BleGFtcGxlLmNvbSIsInVzZXJuYW1lIjoiaGFtbWFkYXl1YiIsInVzZXJfaWQiOiI2NTVhNDY1ZjlmMWU3OTQxZDg0NDA2OGMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDkwNDI4MzB9.j8QACfelDqFvXYta6ddMhJxKD1ntOwd8-8RFM94YMNY",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{BaseUrl}}/v1/images/get_images_by_date/fa-ca-de-75-e0-ea/05-04-2024/05-10-2024/0/10/NR/1",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"images",
+								"get_images_by_date",
+								"fa-ca-de-75-e0-ea",
+								"05-04-2024",
+								"05-10-2024",
+								"0",
+								"10",
+								"NR",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update image for GIS",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "AeWA4GjsZ)U-zWPTlCltQ2CYXL-OGPjH1)0PI-SgG6gZ5BcASSi(whP(cxHDk8ffJwbGZS",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"imageId\":\"65ad69166aa3e81c7f33e973\",\n    \"camera_position\":\"-1\",\n    \"heading\":\"-1\",\n    \"pitch\":\"-1\",\n    \"roll\":\"-1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/v1/images/update_image_GIS_v1?imageId=663ac05f080ad191c4df2a21&camera_position=100&heading=-1&pitch=-1&roll=-1",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"images",
+								"update_image_GIS_v1"
+							],
+							"query": [
+								{
+									"key": "imageId",
+									"value": "663ac05f080ad191c4df2a21"
+								},
+								{
+									"key": "camera_position",
+									"value": "100"
+								},
+								{
+									"key": "heading",
+									"value": "-1"
+								},
+								{
+									"key": "pitch",
+									"value": "-1"
+								},
+								{
+									"key": "roll",
+									"value": "-1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Image",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhhbW1hZDEyM0BleGFtcGxlLmNvbSIsInVzZXJuYW1lIjoiaGFtbWFkYXl1YiIsInVzZXJfaWQiOiI2NTVhNDY1ZjlmMWU3OTQxZDg0NDA2OGMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MTU1Mjk5NTN9.jxubffnpbnIRBBejXY1BWPenvnXbwF-T35UtMbtutpA",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{BaseUrl}}/v1/images/get_image/663ac05f080ad191c4df2a21",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"v1",
+								"images",
+								"get_image",
+								"663ac05f080ad191c4df2a21"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "Azure",
+			"value": "http://20.68.128.61:5000"
+		},
+		{
+			"key": "Azure-latest",
+			"value": "http://20.68.128.61:5000"
+		}
+	]
+}

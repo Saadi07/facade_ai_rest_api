@@ -1,0 +1,39 @@
+on:
+  push:
+    branches:
+      - staging
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: copy file via ssh key
+      uses: appleboy/scp-action@v0.1.4
+      with:
+        host: "20.68.128.61"
+        username: "azureuser"
+        port: 22
+        key: ${{ secrets.FACADE_PRIVATE_KEY }}
+        source: "./*"
+        target: "~/facade_ai/backend/"
+    
+    - name: build and run container
+      uses: appleboy/ssh-action@master
+      with:
+        host: "20.68.128.61"
+        username: "azureuser"
+        port: 22
+        key: ${{ secrets.FACADE_PRIVATE_KEY }}
+        script: |
+          cd facade_ai/backend
+          docker stop backend
+          docker image rm $(docker images 'backend' -q) --force
+          docker buildx build --no-cache -t "backend:latest" .
+          cd ..
+          docker compose build --no-cache backend
+          # Start the service
+          docker compose up -d backend
+
+    
